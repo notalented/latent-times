@@ -1,0 +1,36 @@
+name: Print the edition
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # hourly, off the top of the hour
+  workflow_dispatch:         # "Run workflow" button for a manual reprint
+
+permissions:
+  contents: write
+
+concurrency:
+  group: print-edition
+  cancel-in-progress: false
+
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build news.json
+        run: python aggregator/build_news.py --out docs/news.json --tz America/Chicago
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "latent-times-bot"
+          git config user.email "latent-times-bot@users.noreply.github.com"
+          git add docs/news.json
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Edition $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push

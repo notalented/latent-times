@@ -1,0 +1,10 @@
+---
+name: The Latent Times
+strategy: polling
+refresh_interval: 60
+# Replace YOUR_GITHUB_USER with your GitHub username (and the repo name if you change it)
+polling_url: https://raw.githubusercontent.com/YOUR_GITHUB_USER/latent-times/main/docs/news.json
+polling_headers: ''
+polling_verb: GET
+no_screen_padding: 'no'
+dark_mode: 'no'

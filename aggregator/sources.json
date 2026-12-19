@@ -1,0 +1,103 @@
+{
+  "_comment": "weight = how much a story from this source counts toward ranking (1.0 = baseline). section = default section; keyword rules in build_news.py can override it. Feeds that fail are skipped, so it's safe to leave a flaky one in. ai_only = drop items that don't mention AI (for feeds that mix in other topics).",
+  "sources": [
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/news/rss.xml",
+      "section": "labs",
+      "weight": 1.35
+    },
+    {
+      "name": "Google",
+      "url": "https://blog.google/technology/ai/rss/",
+      "section": "labs",
+      "weight": 1.2,
+      "ai_only": true
+    },
+    {
+      "name": "DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "section": "labs",
+      "weight": 1.25
+    },
+    {
+      "name": "Microsoft",
+      "url": "https://news.microsoft.com/source/topics/ai/feed/",
+      "section": "labs",
+      "weight": 1.1,
+      "ai_only": true
+    },
+    {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "section": "industry",
+      "weight": 1.3
+    },
+    {
+      "name": "The Verge",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "section": "industry",
+      "weight": 1.2,
+      "ai_only": true
+    },
+    {
+      "name": "Ars Technica",
+      "url": "https://arstechnica.com/ai/feed/",
+      "section": "industry",
+      "weight": 1.15,
+      "ai_only": true
+    },
+    {
+      "name": "MIT Tech Review",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "section": "industry",
+      "weight": 1.15
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://hnrss.org/frontpage?q=AI+OR+LLM+OR+OpenAI+OR+Anthropic+OR+Gemini+OR+Claude&points=100",
+      "section": "industry",
+      "weight": 1.25,
+      "ai_only": true
+    },
+    {
+      "name": "AWS ML Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "section": "enterprise",
+      "weight": 0.95
+    },
+    {
+      "name": "Databricks",
+      "url": "https://www.databricks.com/feed",
+      "section": "enterprise",
+      "weight": 0.95,
+      "ai_only": true
+    },
+    {
+      "name": "Snowflake",
+      "url": "https://www.snowflake.com/feed/",
+      "section": "enterprise",
+      "weight": 0.9,
+      "ai_only": true
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "section": "research",
+      "weight": 1.0
+    },
+    {
+      "name": "arXiv cs.CL",
+      "url": "https://rss.arxiv.org/rss/cs.CL",
+      "section": "research",
+      "weight": 0.55,
+      "max_items": 6
+    }
+  ],
+  "sections": {
+    "labs": "Labs & Models",
+    "industry": "Industry & Policy",
+    "enterprise": "Enterprise & Data",
+    "research": "Open Source & Research"
+  }
+}
